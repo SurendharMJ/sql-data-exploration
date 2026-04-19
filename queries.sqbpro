@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="C:/Users/suren/OneDrive/Desktop/PROJECTS/sql-data-exploration/nashville_housing.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="2432"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="nashville_housing" custom_title="0" dock_id="4" table="4,17:mainnashville_housing"/><dock_state state="000000ff00000000fd00000001000000020000025700000374fc0100000004fb000000160064006f0063006b00420072006f007700730065003101000000000000055f0000000000000000fb000000160064006f0063006b00420072006f00770073006500320100000000ffffffff0000000000000000fb000000160064006f0063006b00420072006f00770073006500330100000000ffffffff0000000000000000fb000000160064006f0063006b00420072006f00770073006500340100000000000002570000016c00ffffff000002570000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="Nashville Housing" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="71"/><column index="2" value="135"/><column index="3" value="191"/><column index="4" value="300"/><column index="5" value="151"/><column index="6" value="79"/><column index="7" value="135"/><column index="8" value="103"/><column index="9" value="300"/><column index="10" value="300"/><column index="11" value="64"/><column index="12" value="207"/><column index="13" value="79"/><column index="14" value="111"/><column index="15" value="87"/><column index="16" value="79"/><column index="17" value="71"/><column index="18" value="71"/><column index="19" value="71"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">SELECT COUNT(*) FROM [Nashville Housing];
+INSERT INTO [Nashville Housing] (UniqueID, ParcelID, LandUse, PropertyAddress, SaleDate, SalePrice, LegalReference, SoldAsVacant, OwnerName, OwnerAddress, Acreage, TaxDistrict, LandValue, BuildingValue, TotalValue, YearBuilt, Bedrooms, FullBath, HalfBath)
+VALUES 
+(1, 001, 'Residential', '123 Main St', '2020-01-15', 250000, 'REF001', 'No', 'John Smith', '123 Main St', 0.5, 'City A', 50000, 200000, 250000, 1995, 3, 2, 1),
+(2, 002, 'Residential', '456 Oak Ave', '2020-02-20', 180000, 'REF002', 'No', 'Jane Doe', '456 Oak Ave', 0.25, 'City A', 40000, 140000, 180000, 2005, 2, 1, 1),
+(3, 003, 'Commercial', '789 Pine Rd', '2020-03-10', 500000, 'REF003', 'Yes', 'ABC Corp', '789 Pine Rd', 1.0, 'City B', 100000, 400000, 500000, 2010, 0, 0, 0),
+(4, 004, 'Residential', '321 Elm St', '2020-04-05', 320000, 'REF004', 'No', 'Bob Wilson', '321 Elm St', 0.4, 'City A', 60000, 260000, 320000, 2000, 4, 2, 2),
+(5, 005, 'Residential', '654 Cedar Ln', '2020-05-12', 220000, 'REF005', 'No', 'Alice Brown', '654 Cedar Ln', 0.3, 'City A', 45000, 175000, 220000, 2008, 3, 2, 1),
+(6, 006, 'Residential', '987 Birch Dr', '2020-06-18', 195000, 'REF006', 'No', 'Charlie Davis', '987 Birch Dr', 0.2, 'City B', 35000, 160000, 195000, 2015, 3, 2, 2),
+(7, 007, 'Commercial', '111 Spruce Way', '2020-07-22', 750000, 'REF007', 'Yes', 'XYZ Ltd', '111 Spruce Way', 2.0, 'City B', 150000, 400000, 750000, 2018, 0, 0, 0),
+(8, 008, 'Residential', '222 Maple St', '2020-08-30', 275000, 'REF008', 'No', 'Diana Green', '222 Maple St', 0.35, 'City A', 55000, 220000, 275000, 2012, 4, 2, 2),
+(9, 009, 'Residential', '333 Walnut Ave', '2020-09-14', 160000, 'REF009', 'Yes', 'Tom Black', '333 Walnut Ave', 0.2, 'City A', 30000, 130000, 160000, 1988, 2, 1, 0),
+(10, 010, 'Residential', '444 Cherry Ln', '2020-10-01', 310000, 'REF010', 'No', 'Sarah White', '444 Cherry Ln', 0.5, 'City B', 65000, 245000, 310000, 2006, 4, 3, 2);
+SELECT * FROM [Nashville Housing];
+-- Average sale price
+SELECT AVG(SalePrice) as AveragePrice FROM [Nashville Housing];
+
+-- Min and Max price
+SELECT MIN(SalePrice) as MinPrice, MAX(SalePrice) as MaxPrice 
+FROM [Nashville Housing];
+
+SELECT LandUse, 
+       COUNT(*) as PropertyCount,
+       AVG(SalePrice) as AvgPrice
+FROM [Nashville Housing]
+GROUP BY LandUse;
+
+SELECT TaxDistrict,
+       COUNT(*) as PropertyCount,
+       AVG(SalePrice) as AvgPrice
+FROM [Nashville Housing]
+GROUP BY TaxDistrict;
+
+--4.1: Price Categorization
+SELECT ParcelID, SalePrice,
+    CASE 
+        WHEN SalePrice &lt; 200000 THEN 'Budget'
+        WHEN SalePrice BETWEEN 200000 AND 300000 THEN 'Mid-Range'
+        WHEN SalePrice &gt; 300000 THEN 'Premium'
+    END as PriceCategory
+FROM [Nashville Housing]
+LIMIT 20;
+--4.2: Count Properties by Price Category
+SELECT 
+    CASE 
+        WHEN SalePrice &lt; 200000 THEN 'Budget'
+        WHEN SalePrice BETWEEN 200000 AND 300000 THEN 'Mid-Range'
+        WHEN SalePrice &gt; 300000 THEN 'Premium'
+    END as PriceCategory,
+    COUNT(*) as PropertyCount,
+    ROUND(AVG(SalePrice), 0) as AvgPrice
+FROM [Nashville Housing]
+GROUP BY 
+    CASE 
+        WHEN SalePrice &lt; 200000 THEN 'Budget'
+        WHEN SalePrice BETWEEN 200000 AND 300000 THEN 'Mid-Range'
+        WHEN SalePrice &gt; 300000 THEN 'Premium'
+    END
+ORDER BY PropertyCount DESC;
+--5.1: Properties Above Average Price
+SELECT ParcelID, LandUse, SalePrice
+FROM [Nashville Housing]
+WHERE SalePrice &gt; (SELECT AVG(SalePrice) FROM [Nashville Housing]);
+--5.2: Most Expensive Property in Each Land Use
+SELECT ParcelID, LandUse, SalePrice
+FROM [Nashville Housing] n1
+WHERE SalePrice = (
+    SELECT MAX(SalePrice)
+    FROM [Nashville Housing] n2
+    WHERE n2.LandUse = n1.LandUse
+);
+SELECT COUNT(DISTINCT ParcelID) as UniqueProperties FROM [Nashville Housing];
+SELECT DISTINCT ParcelID, LandUse, SalePrice
+FROM [Nashville Housing]
+WHERE SalePrice &gt; (SELECT AVG(SalePrice) FROM [Nashville Housing])
+LIMIT 10;
+SELECT DISTINCT ParcelID, LandUse, SalePrice
+FROM [Nashville Housing] n1
+WHERE SalePrice = (
+    SELECT MAX(SalePrice)
+    FROM [Nashville Housing] n2
+    WHERE n2.LandUse = n1.LandUse
+);
+
+-- Properties sold by month
+SELECT 
+    strftime('%Y-%m', SaleDate) as SaleMonth,
+    COUNT(DISTINCT ParcelID) as PropertiesSold,
+    ROUND(AVG(SalePrice), 0) as AvgPrice
+FROM [Nashville Housing]
+GROUP BY strftime('%Y-%m', SaleDate)
+ORDER BY SaleMonth;
+
+--7.1: Rank Properties by Price Within Each Land Use
+SELECT DISTINCT ParcelID, LandUse, SalePrice,
+    RANK() OVER (PARTITION BY LandUse ORDER BY SalePrice DESC) as PriceRank
+FROM [Nashville Housing]
+ORDER BY LandUse, PriceRank;
+--7.2: Running Total of Sales by Date
+SELECT DISTINCT SaleDate, ParcelID, SalePrice,
+    SUM(SalePrice) OVER (ORDER BY SaleDate) as RunningTotal
+FROM [Nashville Housing]
+ORDER BY SaleDate;
+--8.1: Properties Above Average Price with CTE
+WITH AvgPrice AS (
+    SELECT AVG(SalePrice) as AveragePrice
+    FROM [Nashville Housing]
+)
+SELECT DISTINCT ParcelID, LandUse, SalePrice, AvgPrice.AveragePrice
+FROM [Nashville Housing], AvgPrice
+WHERE SalePrice &gt; AvgPrice.AveragePrice;
+
+ --9.1: Properties by Number of Bedrooms
+ SELECT Bedrooms,
+       COUNT(DISTINCT ParcelID) as PropertyCount,
+       ROUND(AVG(SalePrice), 0) as AvgPrice
+FROM [Nashville Housing]
+WHERE Bedrooms &gt; 0
+GROUP BY Bedrooms
+ORDER BY Bedrooms;
+--9.2: Properties by Year Built
+SELECT YearBuilt,
+       COUNT(DISTINCT ParcelID) as PropertyCount,
+       ROUND(AVG(SalePrice), 0) as AvgPrice
+FROM [Nashville Housing]
+GROUP BY YearBuilt
+ORDER BY YearBuilt;
+--9.3: Residential vs Commercial Comparison
+SELECT LandUse,
+       COUNT(DISTINCT ParcelID) as PropertyCount,
+       ROUND(AVG(SalePrice), 0) as AvgPrice,
+       ROUND(AVG(TotalValue), 0) as AvgTotalValue,
+       ROUND(AVG(Acreage), 2) as AvgAcreage
+FROM [Nashville Housing]
+WHERE LandUse IN ('Residential', 'Commercial')
+GROUP BY LandUse;</sql><current_tab id="0"/></tab_sql></sqlb_project>
